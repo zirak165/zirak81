@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: خانه
+---
+<section class="hero card-solo">
+  {% if site.photo %}<img class="avatar" src="{{ site.photo }}" alt="{{ site.name }}">{% endif %}
+  <h1>{{ site.name }} <small class="muted">· {{ site.nameEn }}</small></h1>
+  <h2>{{ site.title }}</h2>
+  <p class="muted">{{ site.bio }}</p>
+</section>
+
+<h3 class="sec" data-i18n="stats">در یک نگاه</h3>
+<section class="stats card-solo">
+  {% for s in about.stats %}{% counter s.value, s.label %}{% endfor %}
+</section>
+
+<h3 class="sec" data-i18n="cats">دسته‌ها</h3>
+<div class="group">
+  {% for c in categories %}<div class="row"><b>{{ c.fa }}</b></div>{% endfor %}
+</div>
+
+<h3 class="sec" data-i18n="latest">تازه‌ترین‌ها</h3>
+{% set items = collections.lessons | head(3) %}
+{% include "list.njk" %}

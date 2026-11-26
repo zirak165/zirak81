@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F0F4F9">
+<title>{{ title or site.name }} — {{ site.name }}</title>
+<meta name="description" content="{{ site.bio }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ title or site.name }} — {{ site.name }}">
+{% if noindex %}<meta name="robots" content="noindex,nofollow">{% endif %}
+{% if csp %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://openrouter.ai https://api.github.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">{% endif %}
+<link rel="stylesheet" href="/assets/main.css">
+<script src="/assets/theme-init.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">{{ site.name }}</a>
+  <nav>
+    <a href="/" data-i18n="home">خانه</a>
+    <a href="/lessons/" data-i18n="lessons">درس‌ها</a>
+    <a href="/projects/" data-i18n="projects">پروژه‌ها</a>
+    <a href="/about/" data-i18n="about">درباره</a>
+    <a href="/chat/" data-i18n="chat">چت</a>
+  </nav>
+  <div class="tools">
+    <button type="button" class="chip" data-lang="fa">فا</button>
+    <button type="button" class="chip" data-lang="ps">پښ</button>
+    <button type="button" class="chip" data-lang="en">EN</button>
+    <button type="button" class="chip" id="themeBtn" aria-label="theme">◐</button>
+  </div>
+</header>
+<main class="wrap">
+{{ content | safe }}
+</main>
+<script type="application/json" id="i18n">{{ i18n | dump | safe }}</script>
+<script src="/assets/main.js"></script>
+{% if pageScript %}<script src="{{ pageScript }}"></script>{% endif %}
+</body>
+</html>

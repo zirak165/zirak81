@@ -1,0 +1,8 @@
+{# فهرست گروهی: ردیف‌های کارت #}
+<div class="group">
+{% for p in items %}
+  <a class="row" href="{{ p.url }}"><b>{{ p.data.title }}</b><small>{{ p.data.summary }}</small></a>
+{% else %}
+  <div class="row"><span data-i18n="empty">فعلاً چیزی نیست.</span></div>
+{% endfor %}
+</div>

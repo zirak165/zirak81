@@ -1,0 +1,9 @@
+---
+layout: base.njk
+---
+<article class="prose card-solo">
+  <h1>{{ title }}</h1>
+  <p class="muted">{{ cat | catName }} · {{ page.date | dateFa }}</p>
+  {{ content | safe }}
+</article>
+<p><a class="chip" href="/{{ kind }}/"><span data-i18n="back">بازگشت</span></a></p>

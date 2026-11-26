@@ -1,0 +1,5 @@
+{
+  "fa": { "dir": "rtl", "home": "خانه", "lessons": "درس‌ها", "projects": "پروژه‌ها", "about": "درباره", "chat": "چت", "latest": "تازه‌ترین‌ها", "cats": "دسته‌ها", "stats": "در یک نگاه", "skills": "مهارت‌ها", "back": "بازگشت", "empty": "فعلاً چیزی نیست." },
+  "ps": { "dir": "rtl", "home": "کور", "lessons": "درسونه", "projects": "پروژې", "about": "په اړه", "chat": "چټ", "latest": "تازه", "cats": "کټګورۍ", "stats": "په یو نظر", "skills": "مهارتونه", "back": "شاته", "empty": "اوس هیڅ نشته." },
+  "en": { "dir": "ltr", "home": "Home", "lessons": "Lessons", "projects": "Projects", "about": "About", "chat": "Chat", "latest": "Latest", "cats": "Categories", "stats": "At a glance", "skills": "Skills", "back": "Back", "empty": "Nothing here yet." }
+}

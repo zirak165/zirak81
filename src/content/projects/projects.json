@@ -1,0 +1,1 @@
+{ "layout": "item.njk", "kind": "projects", "tags": "projects", "permalink": "/projects/{{ page.fileSlug }}/" }

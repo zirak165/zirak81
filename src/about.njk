@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: درباره
+permalink: /about/
+---
+<h1 data-i18n="about">درباره</h1>
+<p>{{ site.title }} — {{ site.bio }}</p>
+<h3 class="sec" data-i18n="skills">مهارت‌ها</h3>
+<section class="stats card-solo">
+  {% for s in about.skills %}{% ring s.pct, s.label %}{% endfor %}
+</section>
+<section class="stats card-solo">
+  {% for s in about.skills %}{% thermo s.pct, s.label %}{% endfor %}
+</section>
+<p class="muted">{{ about.note }}</p>

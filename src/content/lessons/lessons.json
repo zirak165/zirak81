@@ -1,0 +1,1 @@
+{ "layout": "item.njk", "kind": "lessons", "tags": "lessons", "permalink": "/lessons/{{ page.fileSlug }}/" }
