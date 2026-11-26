@@ -1,0 +1,63 @@
+---
+layout: base.njk
+title: چت
+permalink: /chat/
+noindex: true
+csp: true
+pageScript: /assets/chat.js
+---
+<div class="chatpage">
+<div id="lock" class="ov"><div class="box">
+  <h2 id="lockTitle">قفل</h2><small id="lockHint"></small>
+  <input id="pw" type="password" placeholder="رمز عبور" autocomplete="off">
+  <input id="pw2" type="password" placeholder="تکرار رمز عبور" class="hide" autocomplete="off">
+  <button id="lockBtn" class="btn">ورود</button><small id="lockErr" class="err"></small>
+</div></div>
+
+<div class="bar2">
+  <select id="model"></select>
+  <button class="chip" id="btnSet">تنظیمات</button>
+  <button class="chip" id="btnClr">پاک‌کردن چت</button>
+  <button class="chip" id="btnOut">قفل</button>
+</div>
+<div class="cols">
+  <section id="side" class="card-solo">
+    <b>گیت‌هاب</b>
+    <select id="repo"><option value="">— مخزن را انتخاب کن —</option></select>
+    <div id="path" class="ltr small"></div>
+    <div class="list" id="files"></div>
+    <textarea id="editor" placeholder="محتوای فایل باز‌شده" spellcheck="false"></textarea>
+    <input id="commitMsg" class="ltr" placeholder="پیام commit">
+    <div class="btns"><button class="btn" id="btnSave">ذخیره (commit)</button><button class="chip" id="btnNew">فایل جدید</button><button class="chip" id="btnIssue">issue جدید</button></div>
+    <label><input type="checkbox" id="ctx"> فایل باز‌شده را به چت بفرست</label>
+    <small id="ghStat"></small>
+  </section>
+  <section id="chat" class="card-solo">
+    <div id="msgs"></div>
+    <div id="bar"><textarea id="inp" placeholder="پیامت را بنویس… (Enter = ارسال)"></textarea><button class="btn" id="btnSend">ارسال</button></div>
+  </section>
+</div>
+
+<div id="setOv" class="ov hide"><div class="box scroll">
+  <h2>تنظیمات</h2>
+  <h3 class="sec2">کلیدها</h3>
+  <label>کلید OpenRouter<span class="inl"><input id="orKey" type="password" class="ltr" placeholder="sk-or-..." autocomplete="off"><button type="button" class="chip" id="showOr">نمایش</button></span></label>
+  <label>توکن گیت‌هاب (Fine-grained)<span class="inl"><input id="ghTok" type="password" class="ltr" placeholder="github_pat_..." autocomplete="off"><button type="button" class="chip" id="showGh">نمایش</button></span></label>
+  <h3 class="sec2">مدل</h3>
+  <label>مدل پیش‌فرض<input id="defModel" class="ltr" list="modelList" placeholder="openai/gpt-4o-mini" autocomplete="off"></label>
+  <datalist id="modelList"></datalist>
+  <div class="btns"><button type="button" class="chip" id="fetchModels">دریافت فهرست مدل‌های OpenRouter</button><button type="button" class="chip" id="addFav">افزودن به فهرست من</button></div>
+  <label>فهرست مدل‌های من (هر خط یکی)<textarea id="models" class="ltr" rows="4"></textarea></label>
+  <label>دما (۰ تا ۲)<input id="temp" type="number" min="0" max="2" step="0.1" class="ltr"></label>
+  <label>حداکثر توکن پاسخ (۰ = پیش‌فرض مدل)<input id="maxTok" type="number" min="0" step="100" class="ltr"></label>
+  <label>پیام سیستمی<textarea id="sys" rows="3"></textarea></label>
+  <small>کلیدها با رمز تو رمزنگاری و فقط در همین مرورگر ذخیره می‌شوند.</small>
+  <h3 class="sec2">تغییر رمز عبور</h3>
+  <input id="pwCur" type="password" placeholder="رمز فعلی" autocomplete="off">
+  <input id="pwNew" type="password" placeholder="رمز تازه" autocomplete="off">
+  <input id="pwNew2" type="password" placeholder="تکرار رمز تازه" autocomplete="off">
+  <div class="btns"><button type="button" class="chip" id="pwChange">تغییر رمز</button><button type="button" class="chip" id="resetAll">پاک‌کردن همهٔ داده‌ها</button></div>
+  <small id="setMsg" class="err"></small>
+  <div class="btns"><button class="btn" id="setSave">ذخیره</button><button class="chip" id="setClose">بستن</button></div>
+</div></div>
+</div>
