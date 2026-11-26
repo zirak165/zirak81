@@ -1,0 +1,16 @@
+{
+  "name": "zirak81-site",
+  "version": "1.1.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:site": "eleventy",
+    "preview": "node scripts/preview.mjs",
+    "build": "npm run build:site && npm run preview",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "vazirmatn": "^33.0.3"
+  }
+}
